@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusMate | Survive Uni Together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <main class="app-shell">
+      <aside class="sidebar glass-card">
+        <a class="brand" href="#dashboard" aria-label="CampusMate dashboard">
+          <span class="brand-mark">CM</span>
+          <span>
+            <strong>CampusMate</strong>
+            <small>Uni life, organized.</small>
+          </span>
+        </a>
+
+        <nav class="nav-list" aria-label="Primary navigation">
+          <a class="nav-link active" href="#dashboard" data-view-link="dashboard">Dashboard</a>
+          <a class="nav-link" href="#planner" data-view-link="planner">Weekly planner</a>
+          <a class="nav-link" href="#assignments" data-view-link="assignments">Assignments</a>
+          <a class="nav-link" href="#classes" data-view-link="classes">Classes</a>
+          <a class="nav-link" href="#resources" data-view-link="resources">Resources</a>
+          <a class="nav-link" href="#friends" data-view-link="friends">Friend space</a>
+        </nav>
+
+        <section class="sidebar-note">
+          <span class="sparkle">✦</span>
+          <p>Plan the week, share helpful links, and keep the whole group moving.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="hero glass-card">
+          <div>
+            <p class="eyebrow">Mini hackathon build</p>
+            <h1>Survive uni with your favorite people.</h1>
+            <p class="hero-copy">
+              A calm, beautiful command center for deadlines, classes, study plans,
+              resources, and group coordination — saved privately in your browser.
+            </p>
+          </div>
+          <div class="hero-panel">
+            <span>Today</span>
+            <strong id="todayLabel">Monday</strong>
+            <small id="focusLabel">0 focus items waiting</small>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" data-view="dashboard">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>Your week at a glance</h2>
+            </div>
+            <button class="ghost-button" type="button" data-seed-demo>Load starter data</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card gradient-lilac">
+              <span>Open tasks</span>
+              <strong id="openTasksCount">0</strong>
+              <small>Assignments and plans still active</small>
+            </article>
+            <article class="stat-card gradient-mint">
+              <span>Done this week</span>
+              <strong id="doneTasksCount">0</strong>
+              <small>Momentum you can show off</small>
+            </article>
+            <article class="stat-card gradient-peach">
+              <span>Classes</span>
+              <strong id="classesCount">0</strong>
+              <small>Timetable blocks saved</small>
+            </article>
+            <article class="stat-card gradient-sky">
+              <span>Shared resources</span>
+              <strong id="resourcesCount">0</strong>
+              <small>Links, docs, and notes</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="glass-card content-card">
+              <div class="card-heading">
+                <h3>Next deadlines</h3>
+                <span class="pill">Priority view</span>
+              </div>
+              <div class="item-list" id="upcomingTasks"></div>
+            </article>
+
+            <article class="glass-card content-card">
+              <div class="card-heading">
+                <h3>Today’s class flow</h3>
+                <span class="pill">Campus rhythm</span>
+              </div>
+              <div class="item-list" id="todayClasses"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="planner" data-view="planner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Weekly planner</p>
+              <h2>Shape the week before it shapes you</h2>
+            </div>
+          </div>
+
+          <form class="glass-card form-card" id="planForm">
+            <label>
+              Plan title
+              <input name="title" type="text" placeholder="Group study sprint" required />
+            </label>
+            <label>
+              Day
+              <select name="day" required>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+              </select>
+            </label>
+            <label>
+              Time
+              <input name="time" type="time" required />
+            </label>
+            <label>
+              With
+              <input name="people" type="text" placeholder="Aisha, Ben, Mei" />
+            </label>
+            <button class="primary-button" type="submit">Add plan</button>
+          </form>
+
+          <div class="week-grid" id="weekGrid"></div>
+        </section>
+
+        <section class="view" id="assignments" data-view="assignments">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Assignments</p>
+              <h2>Deadlines without the panic</h2>
+            </div>
+          </div>
+
+          <form class="glass-card form-card task-form" id="taskForm">
+            <label>
+              Task
+              <input name="title" type="text" placeholder="Finish design essay" required />
+            </label>
+            <label>
+              Subject
+              <input name="subject" type="text" placeholder="Design Methods" required />
+            </label>
+            <label>
+              Due date
+              <input name="due" type="date" required />
+            </label>
+            <label>
+              Priority
+              <select name="priority" required>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Add assignment</button>
+          </form>
+
+          <div class="kanban-board" id="taskBoard"></div>
+        </section>
+
+        <section class="view" id="classes" data-view="classes">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Classes</p>
+              <h2>A timetable that feels lighter</h2>
+            </div>
+          </div>
+
+          <form class="glass-card form-card" id="classForm">
+            <label>
+              Class
+              <input name="name" type="text" placeholder="Human Computer Interaction" required />
+            </label>
+            <label>
+              Day
+              <select name="day" required>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+              </select>
+            </label>
+            <label>
+              Time
+              <input name="time" type="time" required />
+            </label>
+            <label>
+              Location
+              <input name="location" type="text" placeholder="Studio B / Zoom" />
+            </label>
+            <button class="primary-button" type="submit">Add class</button>
+          </form>
+
+          <div class="timeline-list" id="classList"></div>
+        </section>
+
+        <section class="view" id="resources" data-view="resources">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Resources</p>
+              <h2>Everything useful, one click away</h2>
+            </div>
+          </div>
+
+          <form class="glass-card form-card" id="resourceForm">
+            <label>
+              Resource title
+              <input name="title" type="text" placeholder="Exam revision guide" required />
+            </label>
+            <label>
+              Link
+              <input name="url" type="url" placeholder="https://..." required />
+            </label>
+            <label>
+              Course / tag
+              <input name="tag" type="text" placeholder="Stats 101" />
+            </label>
+            <button class="primary-button" type="submit">Save resource</button>
+          </form>
+
+          <div class="resource-grid" id="resourceGrid"></div>
+        </section>
+
+        <section class="view" id="friends" data-view="friends">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Friend space</p>
+              <h2>Coordinate without the chaotic group chat</h2>
+            </div>
+          </div>
+
+          <form class="glass-card form-card" id="friendForm">
+            <label>
+              Session / task
+              <input name="title" type="text" placeholder="Library accountability block" required />
+            </label>
+            <label>
+              Friend group
+              <input name="group" type="text" placeholder="Design studio crew" required />
+            </label>
+            <label>
+              Notes
+              <input name="notes" type="text" placeholder="Bring laptops, snacks, and questions" />
+            </label>
+            <button class="primary-button" type="submit">Add group moment</button>
+          </form>
+
+          <div class="friend-board" id="friendBoard"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <span>☁</span>
+        <p>Nothing here yet. Add your first item to make CampusMate yours.</p>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
