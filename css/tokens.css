@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Quad — Design tokens
+   ========================================================================== */
+
+:root {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+
+  --shadow-sm: 0 1px 2px rgba(27, 22, 12, 0.06), 0 1px 1px rgba(27, 22, 12, 0.04);
+  --shadow-md: 0 6px 20px -4px rgba(27, 22, 12, 0.12), 0 2px 6px rgba(27, 22, 12, 0.06);
+  --shadow-lg: 0 20px 45px -12px rgba(27, 22, 12, 0.22), 0 6px 16px -4px rgba(27, 22, 12, 0.08);
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+
+  /* Subject palette — cycled for classes/tasks/resources */
+  --sub-1: #ff6b4a; --sub-1-soft: #ffe6de;
+  --sub-2: #3e8fb0; --sub-2-soft: #dcedf3;
+  --sub-3: #8e5ac8; --sub-3-soft: #ece2f7;
+  --sub-4: #e0a420; --sub-4-soft: #faedd0;
+  --sub-5: #4c9a6a; --sub-5-soft: #dcf0e3;
+  --sub-6: #d1548a; --sub-6-soft: #fbe1eb;
+  --sub-7: #4361c9; --sub-7-soft: #e0e6fa;
+  --sub-8: #a06b3e; --sub-8-soft: #f0e2d0;
+}
+
+/* ---- Accent themes (chosen at onboarding / settings) ---- */
+:root, [data-accent="coral"] { --accent: #ff6b4a; --accent-ink: #2c1006; --accent-rgb: 255, 107, 74; }
+[data-accent="ocean"]        { --accent: #2f7fa8; --accent-ink: #eaf6ff; --accent-rgb: 47, 127, 168; }
+[data-accent="plum"]         { --accent: #7c4fb0; --accent-ink: #f6efff; --accent-rgb: 124, 79, 176; }
+[data-accent="sunflower"]    { --accent: #d99418; --accent-ink: #2b1c00; --accent-rgb: 217, 148, 24; }
+[data-accent="sage"]         { --accent: #3f8f5f; --accent-ink: #eafff1; --accent-rgb: 63, 143, 95; }
+
+/* ---- Light theme (default) ---- */
+:root, [data-theme="light"] {
+  --bg: #fbf7f0;
+  --bg-soft: #f3ede1;
+  --surface: #ffffff;
+  --surface-2: #f8f3e9;
+  --surface-raised: #ffffff;
+  --ink: #201c17;
+  --ink-soft: #635c50;
+  --ink-faint: #9a9184;
+  --line: rgba(32, 28, 23, 0.09);
+  --line-strong: rgba(32, 28, 23, 0.16);
+  --success: #2f9e63;
+  --success-soft: #dff3e7;
+  --danger: #d9482f;
+  --danger-soft: #fbe4de;
+  --overlay: rgba(20, 16, 10, 0.45);
+  color-scheme: light;
+}
+
+/* ---- Dark theme ---- */
+[data-theme="dark"] {
+  --bg: #131019;
+  --bg-soft: #1a1622;
+  --surface: #1e1a28;
+  --surface-2: #241f30;
+  --surface-raised: #2a2436;
+  --ink: #f4efe6;
+  --ink-soft: #bcb4c9;
+  --ink-faint: #837b93;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --success: #52c48a;
+  --success-soft: #1c3527;
+  --danger: #f0705a;
+  --danger-soft: #3a2019;
+  --overlay: rgba(6, 5, 10, 0.6);
+  color-scheme: dark;
+}
